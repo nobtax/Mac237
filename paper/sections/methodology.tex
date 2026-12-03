@@ -1,0 +1,76 @@
+
+\section{Experimental Methodology}
+\label{sec:methodology}
+
+\subsection{Experimental Environment}
+
+The experimental evaluation was conducted within a Kali Linux
+virtual machine using Python 3. The environment provided a
+controlled platform for evaluating backup and recovery
+operations without exposing production systems or personal
+data to potential damage. A Python virtual environment was
+used to manage software dependencies, while Git and GitHub
+supported version control and reproducibility.
+
+The experimental dataset consisted of synthetically generated
+text files. No actual ransomware or malicious executable was
+used during the evaluation. Instead, simulated file damage
+was represented by replacing the contents of disposable test
+files with predefined placeholder text.
+
+\subsection{Experimental Design}
+
+Two experiments were designed to evaluate recovery
+performance and compare backup strategies.
+
+The first experiment investigated the relationship between
+the number of files and the time required to perform backup
+and recovery operations. Three workloads containing 10, 50,
+and 100 files were evaluated. Each workload was repeated five
+times, producing a total of 15 experimental measurements.
+
+The second experiment compared full and incremental backup
+strategies. An initial dataset of 100 files was generated and
+copied into a baseline backup directory. Subsequently, 20
+files were modified, representing a 20\% modification rate.
+The full backup strategy copied all 100 files, whereas the
+incremental strategy identified and copied only the modified
+files. Five trials were conducted for each strategy,
+producing 10 comparative measurements.
+
+Temporary directories were used for individual automated
+trials to reduce interference from previous experiments.
+
+\subsection{Evaluation Metrics}
+
+The following metrics were selected to evaluate the
+effectiveness and efficiency of each backup strategy:
+
+\begin{itemize}
+    \item Backup time: the elapsed time required to
+    complete the measured backup operation.
+
+    \item Recovery time: the elapsed time required to
+    restore the test files from backup storage.
+
+    \item Backup data size: the total number of bytes
+    copied into the new backup.
+
+    \item Recovery success rate: the percentage of
+    recovered files that matched their expected contents.
+\end{itemize}
+
+File integrity was evaluated using SHA-256 hash comparisons.
+The recovery success rate was calculated as
+
+\begin{equation}
+R = \frac{N_m}{N_t} \times 100,
+\end{equation}
+
+where $N_m$ represents the number of successfully matched
+files and $N_t$ represents the total number of expected files.
+
+The arithmetic mean and sample standard deviation were
+calculated for each experimental group. These descriptive
+statistics were used to summarize performance and variability
+across repeated trials.

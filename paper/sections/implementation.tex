@@ -1,0 +1,69 @@
+
+\section{Technical Implementation}
+\label{sec:implementation}
+
+The experimental framework was implemented using modular
+Python scripts responsible for dataset generation, backup,
+integrity verification, damage simulation, recovery,
+automated testing, and statistical analysis.
+
+\subsection{Dataset Generation and Backup}
+
+The dataset generation script creates synthetic text files
+with predictable names and contents. These files provide a
+controlled dataset against which the integrity of recovered
+files can be evaluated.
+
+The full backup implementation uses Python's file-copying
+utilities to create copies of the original dataset in a
+separate backup directory. Execution time is measured using
+the high-resolution performance counter provided by Python.
+
+The incremental backup implementation compares the SHA-256
+hash of each current file against its corresponding baseline
+file. When the hashes differ, the modified file is copied
+into the incremental backup directory. This approach avoids
+copying unchanged file contents, although hash computation
+introduces additional processing overhead.
+
+\subsection{Safe Damage Simulation}
+
+To represent the loss of usable file contents associated
+with ransomware incidents, a controlled damage simulation
+was implemented. Disposable files were populated with
+predefined placeholder text rather than their expected
+contents.
+
+The simulation did not perform encryption, exploit system
+vulnerabilities, or execute malicious software. Original
+datasets and backup copies were retained independently
+throughout the experiment.
+
+This design isolates the recovery process from the risks
+associated with executing actual ransomware.
+
+\subsection{Recovery and Integrity Verification}
+
+For full backup recovery, the complete backup dataset was
+copied into the recovery directory.
+
+For incremental backup recovery, the initial baseline
+backup was restored first. The modified files stored in the
+incremental backup were then applied to reconstruct the
+latest dataset.
+
+After restoration, SHA-256 hashes were calculated for the
+recovered files and compared with the expected source files.
+Matching hashes were recorded as successful recoveries.
+
+\subsection{Automation and Reproducibility}
+
+Automated testing scripts were developed to execute repeated
+experiments and record the resulting measurements in CSV
+format. Separate scripts calculated descriptive statistics
+and generated vector PDF figures using Matplotlib.
+
+The source code, experimental measurements, generated
+figures, technical documentation, and supporting screenshots
+were maintained in a GitHub repository to facilitate
+reproduction and independent examination of the experiments.

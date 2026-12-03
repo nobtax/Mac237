@@ -1,0 +1,149 @@
+
+\section{Experimental Results and Discussion}
+\label{sec:results}
+
+\subsection{Recovery Performance}
+
+Table~\ref{tab:recovery-performance} presents the mean
+backup and recovery times for the three experimental
+workloads. All workloads achieved a recovery success rate
+of 100\%.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean backup and recovery performance across
+five trials per workload.}
+\label{tab:recovery-performance}
+\small
+\begin{tabular}{rrrr}
+\hline
+Files & Backup (ms) & Recovery (ms) & Success (\%) \\
+\hline
+10  & 0.623 & 0.479 & 100 \\
+50  & 3.268 & 2.207 & 100 \\
+100 & 6.795 & 6.202 & 100 \\
+\hline
+\end{tabular}
+\end{table}
+
+The results indicate that backup and recovery times increased
+with the number of files processed. Mean recovery time
+increased from 0.479 ms for 10 files to 6.202 ms for 100
+files. This trend is consistent with the additional file
+operations required for larger workloads.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]
+{../figures/recovery_time.pdf}
+\caption{Mean recovery time by file count. Error bars
+represent sample standard deviations.}
+\label{fig:recovery-time}
+\end{figure}
+
+\subsection{Backup Strategy Comparison}
+
+Table~\ref{tab:backup-comparison} summarizes the performance
+of full and incremental backup strategies.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of full and incremental backup
+strategies across five trials per strategy.}
+\label{tab:backup-comparison}
+\small
+\begin{tabular}{lrr}
+\hline
+Metric & Full & Incremental \\
+\hline
+Files copied & 100 & 20 \\
+New backup data (bytes) & 187200 & 35100 \\
+Mean backup time (ms) & 16.072 & 8.134 \\
+Backup time SD (ms) & 3.036 & 5.524 \\
+Mean recovery time (ms) & 11.584 & 16.471 \\
+Recovery time SD (ms) & 8.723 & 6.118 \\
+Recovery success (\%) & 100 & 100 \\
+\hline
+\end{tabular}
+\end{table}
+
+Incremental backup reduced the amount of newly copied backup
+data from 187,200 bytes to 35,100 bytes, representing an
+81.25\% reduction. The reduction in newly copied data
+demonstrates the potential storage efficiency of incremental
+backup when only a subset of files has been modified.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]
+{../figures/backup_storage_comparison.pdf}
+\caption{Comparison of newly copied backup data for full
+and incremental backup strategies.}
+\label{fig:backup-storage}
+\end{figure}
+
+The mean backup execution time decreased from 16.072 ms
+for full backup to 8.134 ms for incremental backup,
+representing a reduction of approximately 49.39\%.
+
+However, full backup achieved a lower mean recovery time
+of 11.584 ms, compared with 16.471 ms for incremental
+backup. The incremental recovery procedure required both
+the baseline backup and the modified files to reconstruct
+the latest dataset.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]
+{../figures/backup_time_comparison.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]
+{../figures/recovery_comparison.pdf}
+\caption{Comparison of mean backup and recovery execution
+times. Error bars represent sample standard deviations.}
+\label{fig:strategy-times}
+\end{figure}
+
+Both strategies achieved a 100\% recovery success rate in
+all comparative trials. SHA-256 verification confirmed that
+the recovered file contents matched the expected datasets.
+
+\subsection{Discussion}
+
+The experimental findings demonstrate a trade-off between
+backup efficiency and recovery performance. Incremental
+backup required less newly copied data and achieved a lower
+mean backup time, while full backup provided a simpler
+restoration procedure and a lower mean recovery time.
+
+These findings are relevant to ransomware recovery planning,
+where backup frequency, storage requirements, and acceptable
+recovery duration must be considered together.
+
+Nevertheless, the observed timing differences should be
+interpreted descriptively because of the limited number of
+trials and the variability in execution times.
+
+\subsection{Experimental Limitations}
+
+The experiments were conducted within a single virtual
+machine using small synthetic datasets and local storage.
+Consequently, the measurements cannot be directly generalized
+to enterprise-scale backup systems.
+
+The simulation represented damaged file contents rather
+than actual ransomware behavior. It did not evaluate
+malware detection, backup compromise, network propagation,
+or resistance to unauthorized access.
+
+The incremental backup storage measurement excluded the
+initial baseline backup. Therefore, the reported 81.25\%
+reduction represents newly copied backup data rather than
+the total storage required by the complete backup chain.
+
+Additional limitations include the fixed execution order
+of backup strategies, the small number of repetitions,
+and the absence of file deletion and renaming scenarios.
+Future experiments could investigate larger datasets,
+multiple incremental backup generations, isolated backup
+storage, and more diverse recovery conditions.
