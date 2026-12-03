@@ -3,3 +3,13 @@ __pycache__/
 *.pyc
 data/
 *.log
+# LaTeX temporary files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
