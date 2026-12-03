@@ -1,0 +1,4 @@
+file_count,trials,mean_backup_time,sd_backup_time,mean_recovery_time,sd_recovery_time,mean_success_rate,sd_success_rate
+10,5,0.000623,0.000184,0.000479,0.000121,100.0,0.0
+100,5,0.006795,0.001078,0.006202,0.000916,100.0,0.0
+50,5,0.003268,0.001619,0.002207,7.5e-05,100.0,0.0
